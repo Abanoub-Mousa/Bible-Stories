@@ -3,7 +3,7 @@
    re-downloads the ~32MB of story audio. The page downloads missing
    mp3s one by one (progress moves after each file); install only
    precaches the small shell so it finishes fast. */
-const SHELL_CACHE = "bible-stories-shell-v3";
+const SHELL_CACHE = "bible-stories-shell-v4";
 const AUDIO_CACHE = "bible-stories-audio-v1";
 const SHELL_FILES = ["./", "index.html", "stories.js", "manifest.webmanifest",
   "icon.svg", "icon-192.png", "icon-512.png", "apple-touch-icon.png"];
