@@ -1,92 +1,586 @@
 <!doctype html>
-<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Bible Stories</title><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#070708">
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Bible Stories</title><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0b0b0d">
 <link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Bible Stories">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800;900&display=swap" rel="stylesheet">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Bible Stories">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#070708;color:#f5f5f0;font-family:Cairo,system-ui,sans-serif;font-size:15px}
-a{color:inherit;text-decoration:none}button,input{font-family:inherit}
-.wrap{max-width:680px;margin:auto;padding:14px 12px 40px}
-.top{display:flex;justify-content:space-between;align-items:center;padding:6px 2px 4px}
-.logo{font-weight:900;font-size:21px}.logo span{color:#a3e635}.logo b{color:#e11d2e}
-.pill{background:#e11d2e;border-radius:999px;padding:5px 12px;font-weight:900;font-size:12px;white-space:nowrap}
-.sub{color:#999;font-weight:800;margin:0 2px 12px;font-size:14px}
-.offline{background:#121214;border:1px solid #2a2a30;border-radius:16px;padding:12px 14px;margin:10px 0;font-weight:800;font-size:13px;color:#ccc}
-.offline .barwrap{height:9px;background:#242429;border-radius:999px;overflow:hidden;margin-top:8px}
-.offline .bar{height:100%;width:0;background:linear-gradient(90deg,#e11d2e,#facc15,#a3e635);border-radius:999px;transition:width .3s}
-.search{width:100%;background:#121214;border:1px solid #2a2a30;border-radius:16px;color:#fff;padding:13px 14px;font-size:15px;font-weight:700;outline:none;margin:4px 0 8px}
-.search:focus{border-color:#a3e635}
-.card{display:block;background:#121214;border:1px solid #2a2a30;border-radius:20px;padding:16px;position:relative;overflow:hidden;margin:10px 0}
-.card:before{content:"";position:absolute;inset:0 0 auto;height:4px;background:var(--c,#facc15)}
-.card h3{margin:2px 0 6px;font-size:17px;line-height:1.45}
-.meta{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.ref{color:#facc15;font-weight:900;font-size:13px;direction:ltr;unicode-bidi:embed}
-.date{color:#888;font-weight:800;font-size:12px}
-.num{background:#1d2a10;color:#a3e635;border-radius:999px;padding:2px 10px;font-weight:900;font-size:12px}
-.play{color:#a3e635;font-weight:900;font-size:13px}
-.back{display:inline-block;background:#1a1a1e;border:1px solid #333;border-radius:999px;padding:8px 16px;font-weight:900;margin:6px 0 4px}
-h1.title{font-size:22px;line-height:1.4;margin:10px 2px 4px;direction:ltr;text-align:left}
-audio{width:100%;margin:14px 0 4px;accent-color:#a3e635}
-.sec{margin:20px 2px 6px;font-size:16px;font-weight:900}.sec span{color:#a3e635}
-.en{direction:ltr;text-align:left;line-height:1.85;font-size:16px;color:#eee}
-.ar{line-height:2;font-size:16px;color:#eee}
-.en p,.ar p{margin:0 0 14px}
-.empty{text-align:center;color:#999;font-weight:800;padding:36px 10px}
-footer{text-align:center;color:#777;font-weight:700;font-size:12px;margin:28px 0 6px;direction:ltr}
-</style></head><body><div class="wrap" id="app"></div>
+:root{--bg:#0b0b0d;--card:#16161a;--red:#e5484d;--gold:#e3b93e;--lime:#a3e635;--petrol:#0a7a8c;--petrol-light:rgba(10,122,140,.28);--text:#f2f2ee;--muted:#9a9aa2;--line:#26262c;--radius:12px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Cairo,system-ui,sans-serif;font-size:15px;-webkit-tap-highlight-color:transparent}
+button,input{font-family:inherit;color:inherit}button{cursor:pointer}
+.wrap{max-width:48rem;margin:auto;padding:0 12px 48px}
+/* sticky header */
+header{position:sticky;top:0;z-index:60;background:rgba(11,11,13,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.header-in{max-width:48rem;margin:auto;padding:10px 12px 8px}
+.htitle{margin:0;font-size:20px;font-weight:900;line-height:1.3;background:none;border:0;padding:0;text-align:right}
+.htitle .st{color:var(--lime)}.htitle .cross{color:var(--red)}
+.searchrow{display:flex;gap:6px;align-items:center;margin-top:7px}
+.search{flex:1;min-width:0;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:7px 11px;font-size:14px;font-weight:600;outline:none;height:36px}
+.search:focus{border-color:var(--petrol)}
+.arrowbtn,.chip{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);height:36px;padding:0 11px;font-weight:800;font-size:13px;white-space:nowrap}
+.chip{color:var(--gold)}
+/* dropdown panels */
+.panel{display:none;max-width:48rem;margin:0 auto;padding:10px 12px 12px}
+.panel.open{display:block}
+.chips{display:flex;gap:8px;margin-bottom:10px}
+.chips .chip.on{background:var(--gold);color:#16161a;border-color:var(--gold)}
+.sectionrow{display:flex;justify-content:space-between;align-items:center;width:100%;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;font-size:17px;font-weight:900;text-align:right}
+.sectionrow .go{color:var(--lime);font-size:14px}
+.titles-list{max-height:55dvh;overflow-y:auto;display:flex;flex-direction:column;gap:6px}
+.titles-count{color:var(--muted);font-weight:800;font-size:13px;margin:0 2px 8px}
+.titleitem{display:flex;gap:10px;align-items:baseline;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:10px 12px;text-align:left;direction:ltr;width:100%}
+.titleitem .n{color:var(--lime);font-weight:900;font-size:12px;white-space:nowrap}
+.titleitem .t{font-weight:700;font-size:14px;line-height:1.45}
+/* offline box */
+.offline{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:11px 14px;margin:12px 0 4px;font-weight:700;font-size:13px;color:#d8d8d2}
+.offline .barwrap{height:8px;background:#24242a;border-radius:999px;overflow:hidden;margin-top:8px}
+.offline .bar{height:100%;width:0;background:linear-gradient(90deg,var(--red),var(--gold),var(--lime));border-radius:999px;transition:width .3s}
+/* home */
+.home-note{color:var(--muted);font-weight:700;margin:12px 2px}
+footer{text-align:center;color:#77777f;font-weight:700;font-size:12px;margin:30px 0 6px;direction:ltr}
+/* thin arrow strip */
+.arrowstrip{display:flex;justify-content:center;width:100%;background:none;border:0;padding:2px 0 6px;color:var(--muted);font-size:15px;line-height:1}
+/* story cards */
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin:12px 0;scroll-margin-top:118px}
+.card.confined{max-height:calc(100dvh - 112px);overflow-y:auto;overscroll-behavior:contain;border-color:var(--petrol)}
+.card.flash{outline:2px solid var(--gold)}
+.card-top{display:flex;gap:10px;align-items:flex-start}
+.check{flex:0 0 auto;width:30px;height:30px;border-radius:50%;border:2px solid #3a3a42;background:transparent;color:transparent;font-size:16px;font-weight:900;line-height:1;margin-top:2px}
+.check.cached{border-color:var(--lime);background:rgba(163,230,53,.14);color:var(--lime)}
+.card-head{flex:1;min-width:0}
+.story-title{display:block;background:none;border:0;padding:0;text-align:left;direction:ltr;color:var(--red);font-size:18px;font-weight:900;line-height:1.4}
+.meta{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:4px}
+.ref{color:var(--gold);font-weight:900;font-size:13px;direction:ltr;unicode-bidi:embed}
+.num{background:rgba(163,230,53,.13);color:var(--lime);border-radius:999px;padding:1px 9px;font-weight:900;font-size:12px}
+.date{color:var(--muted);font-weight:700;font-size:12px;direction:ltr}
+.hint{color:var(--muted);font-weight:700;font-size:12.5px;margin:10px 0 6px}
+.enbox{background:#101014;border:1px solid var(--line);border-radius:var(--radius);padding:13px 14px;direction:ltr;text-align:left;line-height:1.9;font-size:16px}
+.enbox p{margin:0 0 12px}.enbox p:last-child{margin-bottom:0}
+.w{border-radius:4px;padding:0 1px;cursor:pointer}
+.w.spoken{background:var(--petrol-light)}
+.w.current{background:var(--petrol);color:#fff}
+.ar{line-height:2;font-size:15.5px;margin-top:12px}
+.ar p{margin:0 0 12px}.ar p:last-child{margin-bottom:0}
+.controls{display:flex;gap:10px;align-items:center;margin-top:14px;direction:ltr}
+.playbtn{flex:0 0 auto;width:46px;height:46px;border-radius:50%;border:0;background:var(--lime);color:#101408;font-size:19px;font-weight:900}
+.seek{flex:1;min-width:0;accent-color:var(--lime);height:30px}
+.time{color:var(--muted);font-weight:800;font-size:12px;white-space:nowrap;direction:ltr}
+/* lock capsule */
+#lockcap{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom));z-index:80;background:rgba(10,122,140,.94);color:#fff;font-weight:900;font-size:13px;border-radius:999px;padding:8px 16px;display:none;box-shadow:0 6px 24px rgba(0,0,0,.5);white-space:nowrap}
+#lockcap.show{display:block}
+/* floating player */
+#floatwrap{position:fixed;z-index:90;display:none;width:190px;touch-action:none;user-select:none;-webkit-user-select:none}
+#floatwrap.show{display:block}
+#floatbtn{display:flex;align-items:center;justify-content:center;width:58px;height:58px;border-radius:50%;border:0;background:var(--lime);color:#101408;font-size:24px;font-weight:900;box-shadow:0 8px 26px rgba(0,0,0,.55);margin:0 auto;touch-action:none}
+#floatseekbox{background:rgba(22,22,26,.96);border:1px solid var(--line);border-radius:var(--radius);padding:7px 10px 5px;margin-top:7px;box-shadow:0 8px 26px rgba(0,0,0,.5)}
+#floatseek{width:100%;accent-color:var(--lime);height:26px;margin:0}
+#floattime{display:flex;justify-content:space-between;color:var(--muted);font-weight:800;font-size:11.5px;direction:ltr}
+#seekpreview{display:none;text-align:center;color:var(--gold);font-weight:900;font-size:13px;direction:ltr}
+/* search overlay / results page */
+#overlay{position:fixed;inset:0;z-index:70;background:var(--bg);display:none;overflow-y:auto}
+#overlay.open{display:block}
+.overlay-in{max-width:48rem;margin:auto;padding:14px 12px 48px}
+.backbtn{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px 18px;font-weight:900;margin-bottom:12px}
+.result{display:block;width:100%;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:13px 15px;margin:9px 0;text-align:right}
+.result .rt{color:var(--red);font-weight:900;direction:ltr;text-align:left;font-size:15.5px;line-height:1.45}
+.result .rr{color:var(--gold);font-weight:800;font-size:12.5px;direction:ltr;text-align:left;margin-top:2px}
+.result .rs{color:var(--muted);font-weight:600;font-size:13px;line-height:1.7;margin-top:5px}
+.empty{text-align:center;color:var(--muted);font-weight:800;padding:38px 10px}
+</style></head><body>
+<header id="hdr">
+  <div class="header-in">
+    <button class="htitle" id="htitle" type="button">Bible <span class="st">Stories</span> <span class="cross">✝</span></button>
+    <div class="searchrow">
+      <input class="search" id="search" type="search" placeholder="🔍 دور هنا…" autocomplete="off">
+      <button class="arrowbtn" id="panelarrow" type="button" aria-label="الأقسام">▾</button>
+      <button class="chip" id="sectionchip" type="button">الكل</button>
+    </div>
+  </div>
+  <div class="panel" id="sectionspanel">
+    <div class="chips">
+      <button class="chip on" id="chip-all" type="button">الكل</button>
+      <button class="chip" id="chip-stories" type="button">Stories</button>
+    </div>
+    <button class="sectionrow" id="row-stories" type="button"><span>Stories 📖</span><span class="go">افتح ←</span></button>
+  </div>
+  <div class="panel" id="titlespanel">
+    <p class="titles-count" id="titlescount"></p>
+    <div class="titles-list" id="titleslist"></div>
+  </div>
+</header>
+<main class="wrap" id="main"></main>
+<div id="overlay"><div class="overlay-in" id="overlayin"></div></div>
+<div id="lockcap">🔒 السكرول جوه القصة اللي شغالة بس</div>
+<div id="floatwrap">
+  <button id="floatbtn" type="button" aria-label="تشغيل / إيقاف">▶</button>
+  <div id="floatseekbox">
+    <div id="seekpreview"></div>
+    <input id="floatseek" type="range" min="0" max="1000" value="0" step="1">
+    <div id="floattime"><span id="fcur">0:00</span><span id="ftot">0:00</span></div>
+  </div>
+</div>
+<audio id="audio" preload="auto"></audio>
 <script src="stories.js"></script>
 <script>
-const app=document.getElementById('app');
-const COLORS=['#facc15','#e11d2e','#a3e635'];
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const paras=t=>t.split(/\n\s*\n/).filter(Boolean).map(p=>'<p>'+esc(p).replace(/\n/g,'<br>')+'</p>').join('');
-let offlineHTML='<div class="offline" id="offbox">⏳ بيتحمل للاستخدام offline… سيب التطبيق مفتوح لحد ما يخلص<div class="barwrap"><div class="bar" id="offbar"></div></div><div id="offtxt" style="margin-top:6px;color:#999"></div></div>';
-function header(){return '<div class="top"><div class="logo">Bible <span>Stories</span> <b>✝</b></div><div class="pill">'+STORIES.length+' قصة</div></div><p class="sub">قصص الكتاب المقدس بالإنجليزي وتحتها المصري، ومعاها الصوت 🎧</p>'+offlineHTML}
-function list(q){
-  q=(q||'').trim().toLowerCase();
-  const items=STORIES.filter(s=>!q||s.title.toLowerCase().includes(q)||s.reference.toLowerCase().includes(q)||s.arabic.includes(q));
-  app.innerHTML=header()+'<input class="search" id="q" placeholder="🔍 دور على قصة…" value="'+esc(q)+'">'
-    +(items.length?items.map((s,i)=>'<a class="card" style="--c:'+COLORS[i%3]+'" href="#/s/'+s.id+'"><h3 dir="ltr" style="text-align:left">'+esc(s.title)+'</h3><div class="meta"><span class="num">قصة '+s.id+'</span><span class="ref">'+esc(s.reference)+'</span><span class="date">'+esc(s.date)+'</span><span class="play">▶ اسمعها</span></div></a>').join('')
-    :'<div class="empty">مفيش قصة بالاسم ده</div>')
-    +'<footer>© 2026 Abanoub Mousa. All rights reserved.</footer>';
-  const inp=document.getElementById('q');
-  inp.addEventListener('input',()=>{const v=inp.value;list(v);const n=document.getElementById('q');n.focus();n.setSelectionRange(v.length,v.length)});
+"use strict";
+const $=id=>document.getElementById(id);
+const main=$("main"),audio=$("audio"),searchInp=$("search");
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt=t=>{if(!isFinite(t)||t<0)t=0;const m=Math.floor(t/60),s=Math.floor(t%60);return m+":"+(s<10?"0":"")+s};
+let view="home";                 /* home | section */
+let overlayKind=null;            /* null | search-section | search-home */
+let scrollPos={home:0,section:0};
+let activeId=null;               /* story loaded in audio */
+let timings={};                  /* id -> [startSec per word] */
+let wordEls={};                  /* id -> [span] */
+let curWord={};                  /* id -> index */
+const TOTAL_FILES=36;
+
+/* ---------- offline status + green checks ---------- */
+let offlineHTML='<div class="offline" id="offbox">⏳ بيتحمل للاستخدام offline… سيب التطبيق مفتوح لحد ما يخلص<div class="barwrap"><div class="bar" id="offbar"></div></div><div id="offtxt" style="margin-top:6px;color:var(--muted)"></div></div>';
+async function cachedCount(){
+  try{let n=0;for(const name of await caches.keys()){const c=await caches.open(name);n+=(await c.keys()).length}return n}catch(e){return 0}
+}
+async function updateOffline(){
+  const box=$("offbox");if(!box)return;
+  const count=await cachedCount();
+  const bar=$("offbar"),txt=$("offtxt");if(!bar)return;
+  const pct=Math.min(100,Math.round(count/TOTAL_FILES*100));
+  bar.style.width=pct+"%";
+  if(count>=TOTAL_FILES){box.innerHTML="✅ جاهز للاستخدام offline بالكامل، القصص والصوت كله على موبايلك"}
+  else{if(txt)txt.textContent="اتحمل "+count+" من "+TOTAL_FILES+" ملف ("+pct+"٪)";setTimeout(updateOffline,1500)}
+  refreshChecks();
+}
+async function refreshChecks(){
+  if(!("caches" in window))return;
+  await Promise.all(STORIES.map(async s=>{
+    const el=document.querySelector('[data-check="'+s.id+'"]');if(!el)return;
+    try{const hit=await caches.match(s.audio,{ignoreSearch:true});el.classList.toggle("cached",!!hit)}catch(e){}
+  }));
+}
+
+/* ---------- panels ---------- */
+const panels={sections:$("sectionspanel"),titles:$("titlespanel")};
+function closePanels(){panels.sections.classList.remove("open");panels.titles.classList.remove("open")}
+function togglePanel(name){
+  const p=panels[name],was=p.classList.contains("open");
+  closePanels();
+  if(!was)p.classList.add("open");
+}
+$("panelarrow").addEventListener("click",e=>{e.stopPropagation();togglePanel("sections")});
+$("sectionchip").addEventListener("click",e=>{e.stopPropagation();togglePanel("sections")});
+document.addEventListener("click",e=>{
+  if(!e.target.closest("header"))closePanels();
+});
+let lastScrollY=window.scrollY;
+window.addEventListener("scroll",()=>{
+  const y=window.scrollY;
+  if(y>lastScrollY+8)closePanels();           /* close on scroll down */
+  lastScrollY=y;
+},{passive:true});
+$("chip-all").addEventListener("click",()=>{closePanels();if(view!=="home")goHome(true)});
+$("chip-stories").addEventListener("click",()=>{closePanels();if(view!=="section")goSection(true)});
+$("row-stories").addEventListener("click",()=>{closePanels();goSection(true)});
+$("htitle").addEventListener("click",()=>{
+  if(view==="section")togglePanel("titles");
+});
+
+/* ---------- word spans ---------- */
+function englishHTML(s){
+  let idx=0;
+  return s.english.split(/\n\s*\n/).filter(Boolean).map(p=>{
+    const words=p.split(/\s+/).filter(Boolean).map(w=>'<span class="w" data-w="'+(idx++)+'" data-story="'+s.id+'">'+esc(w)+"</span>").join(" ");
+    return "<p>"+words+"</p>";
+  }).join("");
+}
+function arabicHTML(s){
+  return s.arabic.split(/\n\s*\n/).filter(Boolean).map(p=>"<p>"+esc(p).replace(/\n/g,"<br>")+"</p>").join("");
+}
+function storyWords(s){return s.english.split(/\s+/).filter(Boolean)}
+
+/* ---------- views ---------- */
+function renderHome(){
+  view="home";
+  $("htitle").innerHTML='Bible <span class="st">Stories</span> <span class="cross">✝</span>';
+  $("sectionchip").textContent="الكل";
+  $("chip-all").classList.add("on");$("chip-stories").classList.remove("on");
+  main.innerHTML=offlineHTML
+    +'<p class="home-note">قصص الكتاب المقدس بالإنجليزي وتحتها المصري، ومعاها الصوت 🎧 اختار القسم:</p>'
+    +'<button class="sectionrow" id="home-stories" type="button"><span>Stories 📖</span><span class="go">افتح ←</span></button>'
+    +"<footer>© 2026 Abanoub Mousa. All rights reserved.</footer>";
+  $("home-stories").addEventListener("click",()=>goSection(true));
   updateOffline();
 }
-function story(id){
-  const s=STORIES.find(x=>x.id===id);
-  if(!s){location.hash='#/';return}
-  app.innerHTML='<a class="back" href="#/">→ كل القصص</a>'+offlineHTML
-    +'<h1 class="title">'+esc(s.title)+'</h1><div class="meta"><span class="num">قصة '+s.id+'</span><span class="ref">'+esc(s.reference)+'</span><span class="date">'+esc(s.date)+'</span></div>'
-    +'<audio controls preload="auto" src="'+s.audio+'"></audio>'
-    +'<div class="sec">🇬🇧 <span>English</span></div><div class="en">'+paras(s.english)+'</div>'
-    +'<div class="sec">🇪🇬 <span>بالمصري</span></div><div class="ar">'+paras(s.arabic)+'</div>'
-    +'<footer>© 2026 Abanoub Mousa. All rights reserved.</footer>';
-  window.scrollTo(0,0);updateOffline();
+function cardHTML(s){
+  return '<article class="card" id="card-'+s.id+'" data-card="'+s.id+'">'
+    +'<div class="card-top"><button class="check" type="button" data-check="'+s.id+'" aria-label="تشغيل / إيقاف">✓</button>'
+    +'<div class="card-head"><button class="story-title" type="button" data-title="'+s.id+'">'+esc(s.title)+"</button>"
+    +'<div class="meta"><span class="num">قصة '+s.id+'</span><span class="ref">'+esc(s.reference)+'</span><span class="date">'+esc(s.date)+"</span></div></div></div>"
+    +'<p class="hint">دوس على أي كلمة في الإنجليزي عشان تسمع من عندها</p>'
+    +'<div class="enbox" data-enbox="'+s.id+'">'+englishHTML(s)+"</div>"
+    +'<div class="ar">'+arabicHTML(s)+"</div>"
+    +'<div class="controls"><button class="playbtn" type="button" data-play="'+s.id+'" aria-label="تشغيل / إيقاف">▶</button>'
+    +'<input class="seek" type="range" min="0" max="1000" value="0" step="1" data-seek="'+s.id+'">'
+    +'<span class="time" data-time="'+s.id+'">0:00 / 0:00</span></div>'
+    +"</article>";
 }
-function route(){
-  const m=location.hash.match(/^#\/s\/(\d+)/);
-  if(m)story(+m[1]);else list('');
+function renderSection(){
+  view="section";
+  $("htitle").innerHTML='Stories <span class="cross">✝</span>';
+  $("sectionchip").textContent="Stories";
+  $("chip-stories").classList.add("on");$("chip-all").classList.remove("on");
+  main.innerHTML=offlineHTML
+    +'<button class="arrowstrip" id="titlestrip" type="button" aria-label="قائمة العناوين">▾</button>'
+    +STORIES.map(cardHTML).join("")
+    +"<footer>© 2026 Abanoub Mousa. All rights reserved.</footer>";
+  wordEls={};curWord={};
+  for(const s of STORIES){
+    wordEls[s.id]=Array.from(document.querySelectorAll('[data-enbox="'+s.id+'"] .w'));
+    curWord[s.id]=-1;
+  }
+  $("titlestrip").addEventListener("click",e=>{e.stopPropagation();togglePanel("titles")});
+  main.querySelectorAll("[data-title]").forEach(b=>b.addEventListener("click",()=>toggleStory(+b.dataset.title)));
+  main.querySelectorAll("[data-check]").forEach(b=>b.addEventListener("click",()=>toggleStory(+b.dataset.check)));
+  main.querySelectorAll("[data-play]").forEach(b=>b.addEventListener("click",()=>toggleStory(+b.dataset.play)));
+  main.querySelectorAll("[data-seek]").forEach(r=>{
+    r.addEventListener("input",()=>{
+      const id=+r.dataset.seek;
+      if(activeId===id&&isFinite(audio.duration))audio.currentTime=audio.duration*r.value/1000;
+    });
+  });
+  main.querySelectorAll(".w").forEach(w=>w.addEventListener("click",()=>tapWord(+w.dataset.story,+w.dataset.w)));
+  updateOffline();syncControls();
 }
-addEventListener('hashchange',route);route();
-const TOTAL_FILES=36;
-async function updateOffline(){
-  const box=document.getElementById('offbox');if(!box)return;
+/* titles panel content */
+$("titlescount").textContent=STORIES.length+" قصة";
+$("titleslist").innerHTML=STORIES.map(s=>'<button class="titleitem" type="button" data-jump="'+s.id+'"><span class="n">'+s.id+'</span><span class="t">'+esc(s.title)+"</span></button>").join("");
+$("titleslist").querySelectorAll("[data-jump]").forEach(b=>b.addEventListener("click",()=>{
+  closePanels();jumpToStory(+b.dataset.jump);
+}));
+function jumpToStory(id){
+  const card=$("card-"+id);if(!card)return;
+  card.scrollIntoView({behavior:"smooth",block:"start"});
+  card.classList.add("flash");setTimeout(()=>card.classList.remove("flash"),1600);
+}
+
+/* ---------- navigation / back levels ---------- */
+function goSection(push){
+  scrollPos.home=window.scrollY;
+  renderSection();
+  window.scrollTo(0,scrollPos.section||0);
+  if(push)history.pushState({level:"section"},"","#/stories");
+}
+function goHome(push){
+  scrollPos.section=window.scrollY;
+  closeOverlay(false);
+  renderHome();
+  window.scrollTo(0,scrollPos.home||0);
+  if(push)history.pushState({level:"home"},"","#/");
+}
+window.addEventListener("popstate",e=>{
+  const level=(e.state&&e.state.level)||"home";
+  closePanels();
+  if(level==="search"){openOverlay(overlayKind||"search-section",false);return}
+  if(overlayKind){closeOverlay(false)}
+  if(level==="section"&&view!=="section"){renderSection();window.scrollTo(0,scrollPos.section||0)}
+  else if(level==="home"&&view!=="home"){scrollPos.section=window.scrollY;renderHome();window.scrollTo(0,scrollPos.home||0)}
+});
+
+/* ---------- search ---------- */
+function openOverlay(kind,push){
+  overlayKind=kind;
+  $("overlay").classList.add("open");
+  if(push)history.pushState({level:"search"},"","#/search");
+}
+function closeOverlay(back){
+  if(!overlayKind)return;
+  overlayKind=null;
+  $("overlay").classList.remove("open");
+  if(back)history.back();
+}
+function snippet(text,q){
+  const i=text.toLowerCase().indexOf(q);
+  if(i<0)return esc(text.slice(0,110))+"…";
+  const a=Math.max(0,i-45),b=Math.min(text.length,i+q.length+65);
+  return (a>0?"…":"")+esc(text.slice(a,b))+(b<text.length?"…":"");
+}
+function runSearch(){
+  const q=searchInp.value.trim().toLowerCase();
+  if(!q)return;
+  closePanels();
+  if(view==="home"){
+    /* home searches section names only */
+    const hit=("stories".includes(q)||"قصص".includes(q)||q.includes("stories")||q.includes("قصص"));
+    $("overlayin").innerHTML='<button class="backbtn" id="ovback" type="button">→ رجوع</button>'
+      +(hit?'<button class="result" id="ov-stories" type="button"><div class="rt">Stories</div><div class="rs">قسم القصص</div></button>'
+           :'<div class="empty">مفيش قسم بالاسم ده</div>');
+    openOverlay("search-home",true);
+    $("ovback").addEventListener("click",()=>closeOverlay(true));
+    const r=$("ov-stories");
+    if(r)r.addEventListener("click",()=>{closeOverlay(false);history.replaceState({level:"section"},"","#/stories");goSection(false)});
+  }else{
+    const items=STORIES.filter(s=>s.title.toLowerCase().includes(q)||s.reference.toLowerCase().includes(q)
+      ||s.english.toLowerCase().includes(q)||s.arabic.includes(q));
+    $("overlayin").innerHTML='<button class="backbtn" id="ovback" type="button">→ رجوع للقصص</button>'
+      +(items.length?items.map(s=>{
+          const src=s.english.toLowerCase().includes(q)?s.english:(s.arabic.includes(q)?s.arabic:s.title);
+          return '<button class="result" type="button" data-result="'+s.id+'"><div class="rt">'+esc(s.title)+'</div><div class="rr">'+esc(s.reference)+' · قصة '+s.id+'</div><div class="rs">'+snippet(src,q)+"</div></button>";
+        }).join(""):'<div class="empty">مفيش قصة فيها الكلمة دي</div>');
+    openOverlay("search-section",true);
+    $("ovback").addEventListener("click",()=>closeOverlay(true));
+    $("overlayin").querySelectorAll("[data-result]").forEach(b=>b.addEventListener("click",()=>{
+      const id=+b.dataset.result;
+      closeOverlay(false);
+      history.replaceState({level:"section"},"","#/stories");
+      jumpToStory(id);
+    }));
+  }
+}
+searchInp.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();runSearch()}});
+searchInp.addEventListener("search",runSearch);
+
+/* ---------- karaoke timing: computed on-device from the audio ---------- */
+function weightedTimes(words,duration,segments){
+  const weights=words.map(w=>w.length+1);
+  const totalW=weights.reduce((a,b)=>a+b,0);
+  const times=new Array(words.length);
+  if(!segments||!segments.length){
+    let acc=0;
+    for(let i=0;i<words.length;i++){times[i]=duration*acc/totalW;acc+=weights[i]}
+    return times;
+  }
+  const speechTotal=segments.reduce((a,s)=>a+(s[1]-s[0]),0)||duration;
+  let acc=0,segI=0,segUsed=0;
+  for(let i=0;i<words.length;i++){
+    let speechPos=speechTotal*acc/totalW;
+    while(segI<segments.length-1&&speechPos>segUsed+(segments[segI][1]-segments[segI][0])){
+      segUsed+=segments[segI][1]-segments[segI][0];segI++;
+    }
+    times[i]=segments[segI][0]+Math.min(speechPos-segUsed,segments[segI][1]-segments[segI][0]);
+    acc+=weights[i];
+  }
+  return times;
+}
+async function computeTimings(s){
+  if(timings[s.id])return timings[s.id];
   try{
-    const names=await caches.keys();
-    let count=0;
-    for(const n of names){const c=await caches.open(n);count+=(await c.keys()).length}
-    const bar=document.getElementById('offbar'),txt=document.getElementById('offtxt');
-    if(!bar)return;
-    const pct=Math.min(100,Math.round(count/TOTAL_FILES*100));
-    bar.style.width=pct+'%';
-    if(count>=TOTAL_FILES){box.innerHTML='✅ جاهز للاستخدام offline بالكامل، القصص والصوت كله على موبايلك'}
-    else{txt.textContent='اتحمل '+count+' من '+TOTAL_FILES+' ملف ('+pct+'٪)';setTimeout(updateOffline,1500)}
+    const saved=localStorage.getItem("karaoke-v1-"+s.id);
+    if(saved){const t=JSON.parse(saved);if(Array.isArray(t)&&t.length===storyWords(s).length){timings[s.id]=t;return t}}
   }catch(e){}
+  const words=storyWords(s);
+  let duration=audio.duration&&activeId===s.id?audio.duration:0;
+  let segments=null;
+  try{
+    const res=await fetch(s.audio);
+    const buf=await res.arrayBuffer();
+    const AC=window.AudioContext||window.webkitAudioContext;
+    const ctx=new AC();
+    const decoded=await ctx.decodeAudioData(buf);
+    duration=decoded.duration;
+    const ch=decoded.getChannelData(0),sr=decoded.sampleRate,win=Math.floor(sr*0.05);
+    const rms=[];
+    for(let i=0;i<ch.length;i+=win){
+      let sum=0;const end=Math.min(ch.length,i+win);
+      for(let j=i;j<end;j+=4)sum+=ch[j]*ch[j];
+      rms.push(Math.sqrt(sum/Math.max(1,(end-i)/4)));
+    }
+    const sorted=[...rms].sort((a,b)=>a-b);
+    const noise=sorted[Math.floor(sorted.length*0.2)]||0;
+    const peak=sorted[Math.floor(sorted.length*0.95)]||1;
+    const thr=noise+(peak-noise)*0.12;
+    segments=[];
+    let start=null;
+    for(let i=0;i<rms.length;i++){
+      if(rms[i]>thr&&start===null)start=i*0.05;
+      if(rms[i]<=thr&&start!==null){segments.push([start,i*0.05]);start=null}
+    }
+    if(start!==null)segments.push([start,duration]);
+    /* merge gaps shorter than 0.35s, drop blips shorter than 0.15s */
+    const merged=[];
+    for(const seg of segments){
+      if(merged.length&&seg[0]-merged[merged.length-1][1]<0.35)merged[merged.length-1][1]=seg[1];
+      else merged.push([...seg]);
+    }
+    segments=merged.filter(seg=>seg[1]-seg[0]>=0.15);
+    if(ctx.close)ctx.close().catch(()=>{});
+  }catch(e){segments=null}
+  if(!duration||!isFinite(duration))duration=words.length*0.42;
+  const t=weightedTimes(words,duration,segments).map(x=>Math.round(x*100)/100);
+  timings[s.id]=t;
+  try{localStorage.setItem("karaoke-v1-"+s.id,JSON.stringify(t))}catch(e){}
+  return t;
 }
-if('serviceWorker' in navigator){
-  navigator.serviceWorker.register('sw.js').then(()=>updateOffline()).catch(()=>{});
-  navigator.serviceWorker.addEventListener('controllerchange',updateOffline);
+function highlight(id){
+  const t=timings[id],els=wordEls[id];
+  if(!t||!els||!els.length)return;
+  const now=audio.currentTime;
+  let lo=0,hi=t.length-1,cur=-1;
+  while(lo<=hi){const mid=(lo+hi)>>1;if(t[mid]<=now){cur=mid;lo=mid+1}else hi=mid-1}
+  const prev=curWord[id];
+  if(cur===prev)return;
+  curWord[id]=cur;
+  const from=Math.min(prev,cur),to=Math.max(prev,cur);
+  for(let i=Math.max(0,from-1);i<=Math.min(els.length-1,to+1);i++){
+    els[i].classList.toggle("spoken",i<cur);
+    els[i].classList.toggle("current",i===cur);
+  }
+  if(cur>=0&&!audio.paused)followWord(id,els[cur]);
 }
-</script></body></html>
+function followWord(id,el){
+  const card=$("card-"+id);if(!card||!el)return;
+  if(card.classList.contains("confined")){
+    const cr=card.getBoundingClientRect(),er=el.getBoundingClientRect();
+    if(er.top<cr.top+70||er.bottom>cr.bottom-90){
+      card.scrollTop+=er.top-cr.top-card.clientHeight*0.38;
+    }
+  }else{
+    const er=el.getBoundingClientRect();
+    if(er.top<130||er.bottom>window.innerHeight-120){
+      window.scrollBy({top:er.top-window.innerHeight*0.38,behavior:"smooth"});
+    }
+  }
+}
+
+/* ---------- playback: one audio at a time ---------- */
+function storyById(id){return STORIES.find(s=>s.id===id)}
+function loadStory(id){
+  if(activeId===id)return;
+  activeId=id;
+  audio.src=storyById(id).audio;
+  audio.load();
+}
+async function playStory(id,fromSec){
+  const s=storyById(id);
+  loadStory(id);
+  if(typeof fromSec==="number"){
+    const seek=()=>{try{audio.currentTime=fromSec}catch(e){}};
+    if(audio.readyState>=1)seek();else audio.addEventListener("loadedmetadata",seek,{once:true});
+  }
+  computeTimings(s).then(()=>highlight(id));
+  try{await audio.play()}catch(e){}
+  syncControls();
+}
+function toggleStory(id){
+  if(activeId===id&&!audio.paused){audio.pause();syncControls();return}
+  playStory(id);
+}
+async function tapWord(id,idx){
+  const s=storyById(id);
+  const t=await computeTimings(s);
+  playStory(id,t[idx]||0);
+}
+function confine(on){
+  document.querySelectorAll(".card.confined").forEach(c=>c.classList.remove("confined"));
+  $("lockcap").classList.toggle("show",!!on);
+  document.body.style.overflow=on?"hidden":"";
+  if(on&&activeId){
+    const card=$("card-"+activeId);
+    if(card){
+      card.classList.add("confined");
+      const y=card.getBoundingClientRect().top+window.scrollY-104;
+      window.scrollTo(0,Math.max(0,y));
+    }
+  }
+}
+function syncControls(){
+  const playing=!audio.paused&&!audio.ended;
+  document.querySelectorAll("[data-play]").forEach(b=>{
+    b.textContent=(+b.dataset.play===activeId&&playing)?"⏸":"▶";
+  });
+  $("floatbtn").textContent=playing?"⏸":"▶";
+  if(activeId)$("floatwrap").classList.add("show");
+  confine(playing&&view==="section"&&!overlayKind);
+  updateTimes();
+}
+function updateTimes(){
+  const dur=isFinite(audio.duration)?audio.duration:0,cur=audio.currentTime||0;
+  if(activeId){
+    const seek=document.querySelector('[data-seek="'+activeId+'"]');
+    const time=document.querySelector('[data-time="'+activeId+'"]');
+    if(seek&&document.activeElement!==seek)seek.value=dur?Math.round(cur/dur*1000):0;
+    if(time)time.textContent=fmt(cur)+" / "+fmt(dur);
+  }
+  if(!seekDragging)$("floatseek").value=dur?Math.round(cur/dur*1000):0;
+  $("fcur").textContent=fmt(cur);$("ftot").textContent=fmt(dur);
+}
+let rafId=null;
+function tick(){
+  if(activeId){highlight(activeId);updateTimes()}
+  if(!audio.paused)rafId=requestAnimationFrame(tick);
+}
+audio.addEventListener("play",()=>{syncControls();cancelAnimationFrame(rafId);tick()});
+audio.addEventListener("pause",()=>{syncControls()});
+audio.addEventListener("ended",()=>{syncControls();$("floatwrap").classList.remove("show")});
+audio.addEventListener("loadedmetadata",updateTimes);
+audio.addEventListener("timeupdate",()=>{if(activeId){highlight(activeId);updateTimes()}});
+/* leaving / backgrounding pauses immediately, position kept */
+document.addEventListener("visibilitychange",()=>{if(document.hidden&&!audio.paused)audio.pause()});
+window.addEventListener("pagehide",()=>{if(!audio.paused)audio.pause()});
+window.addEventListener("blur",()=>{if(!audio.paused)audio.pause()});
+
+/* ---------- floating player: draggable, remembers position ---------- */
+const floatWrap=$("floatwrap"),floatBtn=$("floatbtn"),floatSeek=$("floatseek");
+let seekDragging=false;
+function placeFloat(x,y){
+  const w=floatWrap.offsetWidth||190,h=floatWrap.offsetHeight||150;
+  x=Math.max(4,Math.min(window.innerWidth-w-4,x));
+  y=Math.max(4,Math.min(window.innerHeight-h-4,y));
+  floatWrap.style.left=x+"px";floatWrap.style.top=y+"px";
+  floatWrap.style.right="auto";floatWrap.style.bottom="auto";
+  return{x,y};
+}
+(function initFloatPos(){
+  let pos=null;
+  try{pos=JSON.parse(localStorage.getItem("float-pos")||"null")}catch(e){}
+  if(pos&&isFinite(pos.x)&&isFinite(pos.y))placeFloat(pos.x,pos.y);
+  else{floatWrap.style.left="14px";floatWrap.style.bottom="calc(18px + env(safe-area-inset-bottom))"}
+})();
+let drag=null;
+floatBtn.addEventListener("pointerdown",e=>{
+  drag={sx:e.clientX,sy:e.clientY,ox:floatWrap.getBoundingClientRect().left,oy:floatWrap.getBoundingClientRect().top,moved:false};
+  try{floatBtn.setPointerCapture(e.pointerId)}catch(err){}
+});
+floatBtn.addEventListener("pointermove",e=>{
+  if(!drag)return;
+  const dx=e.clientX-drag.sx,dy=e.clientY-drag.sy;
+  if(Math.abs(dx)+Math.abs(dy)>7)drag.moved=true;
+  if(drag.moved)placeFloat(drag.ox+dx,drag.oy+dy);
+});
+floatBtn.addEventListener("pointerup",e=>{
+  if(!drag)return;
+  const wasDrag=drag.moved;drag=null;
+  if(wasDrag){
+    const r=floatWrap.getBoundingClientRect();
+    try{localStorage.setItem("float-pos",JSON.stringify({x:r.left,y:r.top}))}catch(err){}
+  }else if(activeId){
+    toggleStory(activeId);
+  }
+});
+floatSeek.addEventListener("pointerdown",()=>{seekDragging=true;$("seekpreview").style.display="block"});
+floatSeek.addEventListener("input",()=>{
+  const dur=isFinite(audio.duration)?audio.duration:0;
+  $("seekpreview").textContent=fmt(dur*floatSeek.value/1000)+" / "+fmt(dur);
+});
+function endFloatSeek(){
+  if(!seekDragging)return;
+  seekDragging=false;
+  $("seekpreview").style.display="none";
+  const dur=isFinite(audio.duration)?audio.duration:0;
+  if(dur)audio.currentTime=dur*floatSeek.value/1000;
+  updateTimes();
+}
+floatSeek.addEventListener("pointerup",endFloatSeek);
+floatSeek.addEventListener("change",endFloatSeek);
+
+/* ---------- boot ---------- */
+history.replaceState({level:"home"},"","#/");
+renderHome();
+if("serviceWorker" in navigator){
+  navigator.serviceWorker.register("sw.js").then(()=>updateOffline()).catch(()=>{});
+  navigator.serviceWorker.addEventListener("controllerchange",updateOffline);
+}
+</script>
+</body></html>
