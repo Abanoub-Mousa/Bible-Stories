@@ -1,27 +1,38 @@
-const CACHE = "bible-stories-v2";
-const FILES = ["./", "index.html", "stories.js", "manifest.webmanifest", "icon.svg", "icon-192.png", "icon-512.png", "apple-touch-icon.png", "audio/story-1.mp3", "audio/story-2.mp3", "audio/story-3.mp3", "audio/story-4.mp3", "audio/story-5.mp3", "audio/story-6.mp3", "audio/story-7.mp3", "audio/story-8.mp3", "audio/story-9.mp3", "audio/story-10.mp3", "audio/story-11.mp3", "audio/story-12.mp3", "audio/story-13.mp3", "audio/story-14.mp3", "audio/story-15.mp3", "audio/story-16.mp3", "audio/story-17.mp3", "audio/story-18.mp3", "audio/story-19.mp3", "audio/story-20.mp3", "audio/story-21.mp3", "audio/story-22.mp3", "audio/story-23.mp3", "audio/story-24.mp3", "audio/story-25.mp3", "audio/story-26.mp3", "audio/story-27.mp3", "audio/story-28.mp3"];
+/* Split caches: the shell cache is version-bumped for UI updates, the
+   audio cache is stable and never bumped, so updating the app never
+   re-downloads the ~32MB of story audio. The page downloads missing
+   mp3s one by one (progress moves after each file); install only
+   precaches the small shell so it finishes fast. */
+const SHELL_CACHE = "bible-stories-shell-v3";
+const AUDIO_CACHE = "bible-stories-audio-v1";
+const SHELL_FILES = ["./", "index.html", "stories.js", "manifest.webmanifest",
+  "icon.svg", "icon-192.png", "icon-512.png", "apple-touch-icon.png"];
 
-/* Fully offline by Bebo's choice: precache EVERYTHING (shell, stories,
-   icons and all 28 audio files) on install. */
 self.addEventListener("install", (e) => {
   e.waitUntil(
-    caches.open(CACHE)
-      .then((c) => c.addAll(FILES))
+    caches.open(SHELL_CACHE)
+      .then((c) => c.addAll(SHELL_FILES))
       .then(() => self.skipWaiting())
   );
 });
 
 self.addEventListener("activate", (e) => {
+  /* Only old SHELL caches are dropped here. Old versioned caches that
+     may still hold downloaded audio are left for the page to migrate
+     into AUDIO_CACHE (without network) and then delete. */
   e.waitUntil(
     caches.keys()
-      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k))))
+      .then((keys) => Promise.all(
+        keys.filter((k) => k.startsWith("bible-stories-shell-") && k !== SHELL_CACHE)
+            .map((k) => caches.delete(k))
+      ))
       .then(() => self.clients.claim())
   );
 });
 
-/* Cache-first with network update. Range requests (audio seeking) are
-   answered with a proper 206 slice of the cached full file so seeking
-   and tap-a-word work offline. */
+/* Cache-first across both caches, with background network update.
+   Range requests (audio seeking) are answered with a proper 206 slice
+   of the cached full file so seeking and tap-a-word work offline. */
 self.addEventListener("fetch", (e) => {
   if (e.request.method !== "GET") return;
   e.respondWith(
@@ -46,11 +57,13 @@ self.addEventListener("fetch", (e) => {
           }
         }
       }
+      const isAudio = /\/audio\/story-\d+\.mp3$/.test(new URL(e.request.url).pathname);
       const network = fetch(e.request)
         .then((res) => {
           if (res && res.ok && res.status === 200) {
             const copy = res.clone();
-            caches.open(CACHE).then((c) => c.put(e.request, copy)).catch(() => {});
+            caches.open(isAudio ? AUDIO_CACHE : SHELL_CACHE)
+              .then((c) => c.put(e.request, copy)).catch(() => {});
           }
           return res;
         })

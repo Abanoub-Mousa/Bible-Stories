@@ -42,7 +42,9 @@ header{position:sticky;top:0;z-index:60;background:rgba(11,11,13,.96);backdrop-f
 .home-note{color:var(--muted);font-weight:700;margin:12px 2px}
 footer{text-align:center;color:#77777f;font-weight:700;font-size:12px;margin:30px 0 6px;direction:ltr}
 /* thin arrow strip */
-.arrowstrip{display:flex;justify-content:center;width:100%;background:none;border:0;padding:2px 0 6px;color:var(--muted);font-size:15px;line-height:1}
+.titlesbtn{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;min-height:52px;background:var(--card);border:1px solid var(--gold);border-radius:var(--radius);padding:13px 16px;margin:10px 0 2px;color:var(--gold);font-size:17px;font-weight:900}
+.titlesbtn svg{flex:0 0 auto}
+.titlesbtn:active{background:rgba(227,185,62,.14)}
 /* story cards */
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin:12px 0;scroll-margin-top:118px}
 .card.confined{max-height:calc(100dvh - 112px);overflow-y:auto;overscroll-behavior:contain;border-color:var(--petrol)}
@@ -68,17 +70,31 @@ footer{text-align:center;color:#77777f;font-weight:700;font-size:12px;margin:30p
 .playbtn{flex:0 0 auto;width:46px;height:46px;border-radius:50%;border:0;background:var(--lime);color:#101408;font-size:19px;font-weight:900}
 .seek{flex:1;min-width:0;accent-color:var(--lime);height:30px}
 .time{color:var(--muted);font-weight:800;font-size:12px;white-space:nowrap;direction:ltr}
-/* lock capsule */
-#lockcap{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom));z-index:80;background:rgba(10,122,140,.94);color:#fff;font-weight:900;font-size:13px;border-radius:999px;padding:8px 16px;display:none;box-shadow:0 6px 24px rgba(0,0,0,.5);white-space:nowrap}
+/* lock capsule: above the floating seek bar */
+#lockcap{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(5rem + env(safe-area-inset-bottom));z-index:80;background:rgba(10,122,140,.94);color:#fff;font-weight:900;font-size:13px;border-radius:999px;padding:8px 16px;display:none;box-shadow:0 6px 24px rgba(0,0,0,.5);white-space:nowrap}
 #lockcap.show{display:block}
-/* floating player */
-#floatwrap{position:fixed;z-index:90;display:none;width:190px;touch-action:none;user-select:none;-webkit-user-select:none}
-#floatwrap.show{display:block}
-#floatbtn{display:flex;align-items:center;justify-content:center;width:58px;height:58px;border-radius:50%;border:0;background:var(--lime);color:#101408;font-size:24px;font-weight:900;box-shadow:0 8px 26px rgba(0,0,0,.55);margin:0 auto;touch-action:none}
-#floatseekbox{background:rgba(22,22,26,.96);border:1px solid var(--line);border-radius:var(--radius);padding:7px 10px 5px;margin-top:7px;box-shadow:0 8px 26px rgba(0,0,0,.5)}
-#floatseek{width:100%;accent-color:var(--lime);height:26px;margin:0}
-#floattime{display:flex;justify-content:space-between;color:var(--muted);font-weight:800;font-size:11.5px;direction:ltr}
-#seekpreview{display:none;text-align:center;color:var(--gold);font-weight:900;font-size:13px;direction:ltr}
+/* floating play/pause button: alone, exactly like the original space */
+#floatbtn{position:fixed;z-index:95;display:none;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;border:0;background:var(--lime);color:#000;box-shadow:0 10px 24px rgba(0,0,0,.5);padding:0;touch-action:none;user-select:none;-webkit-user-select:none;
+  bottom:calc(5.75rem + env(safe-area-inset-bottom));
+  right:calc(max(0px,(100vw - 48rem)/2) + 1rem);transform:translateX(50%)}
+#floatbtn.show{display:flex}
+#floatbtn svg{display:block}
+/* floating seek bar: separate fixed pill, bottom center, never moves with the button */
+#floatseekbar{position:fixed;z-index:94;display:none;align-items:center;gap:9px;direction:ltr;
+  bottom:calc(1rem + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);
+  width:min(92vw,560px);height:44px;border-radius:999px;padding:0 12px;
+  background:rgba(22,22,26,.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  border:1px solid var(--line);box-shadow:0 10px 28px rgba(0,0,0,.55)}
+#floatseekbar.show{display:flex}
+#seekplay{flex:0 0 auto;display:flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:50%;border:0;background:var(--lime);color:#000;padding:0}
+#seekplay svg{display:block}
+#fcur{flex:0 0 auto;width:36px;text-align:center;color:var(--gold);font-weight:900;font-size:11px}
+#ftot{flex:0 0 auto;width:36px;text-align:center;color:var(--muted);font-weight:800;font-size:11px}
+#floattrack{position:relative;flex:1;min-width:0;height:26px;display:flex;align-items:center;cursor:pointer;touch-action:none}
+#floattrack::before{content:"";position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);height:6px;border-radius:999px;background:#33333b}
+#floatfill{position:absolute;left:0;top:50%;transform:translateY(-50%);height:6px;width:0;border-radius:999px;background:var(--lime);pointer-events:none}
+#floatthumb{position:absolute;top:50%;left:0;width:14px;height:14px;border-radius:50%;background:var(--gold);transform:translate(-50%,-50%);box-shadow:0 2px 8px rgba(0,0,0,.5);pointer-events:none}
+#seekpreview{display:none;position:absolute;bottom:calc(100% + 8px);left:50%;transform:translateX(-50%);background:rgba(22,22,26,.96);border:1px solid var(--line);border-radius:999px;padding:3px 13px;color:var(--gold);font-weight:900;font-size:13px;direction:ltr;white-space:nowrap}
 /* search overlay / results page */
 #overlay{position:fixed;inset:0;z-index:70;background:var(--bg);display:none;overflow-y:auto}
 #overlay.open{display:block}
@@ -114,13 +130,13 @@ footer{text-align:center;color:#77777f;font-weight:700;font-size:12px;margin:30p
 <main class="wrap" id="main"></main>
 <div id="overlay"><div class="overlay-in" id="overlayin"></div></div>
 <div id="lockcap">🔒 السكرول جوه القصة اللي شغالة بس</div>
-<div id="floatwrap">
-  <button id="floatbtn" type="button" aria-label="تشغيل / إيقاف">▶</button>
-  <div id="floatseekbox">
-    <div id="seekpreview"></div>
-    <input id="floatseek" type="range" min="0" max="1000" value="0" step="1">
-    <div id="floattime"><span id="fcur">0:00</span><span id="ftot">0:00</span></div>
-  </div>
+<button id="floatbtn" type="button" aria-label="تشغيل / إيقاف"></button>
+<div id="floatseekbar">
+  <div id="seekpreview"></div>
+  <button id="seekplay" type="button" aria-label="تشغيل / إيقاف"></button>
+  <span id="fcur">0:00</span>
+  <div id="floattrack"><div id="floatfill"></div><div id="floatthumb"></div></div>
+  <span id="ftot">0:00</span>
 </div>
 <audio id="audio" preload="auto"></audio>
 <script src="stories.js"></script>
@@ -137,22 +153,29 @@ let activeId=null;               /* story loaded in audio */
 let timings={};                  /* id -> [startSec per word] */
 let wordEls={};                  /* id -> [span] */
 let curWord={};                  /* id -> index */
-const TOTAL_FILES=36;
 
-/* ---------- offline status + green checks ---------- */
+/* ---------- offline download queue + green checks ----------
+   Audio lives in a stable cache that UI updates never bump, so a new
+   shell never re-downloads the ~32MB of audio. The page downloads
+   missing mp3s one by one and moves the progress bar after EACH file. */
+const AUDIO_CACHE="bible-stories-audio-v1";
+const SHELL_CACHE="bible-stories-shell-v3";
+let downloadRunning=false,downloadDone=0,downloadFailed=0;
 let offlineHTML='<div class="offline" id="offbox">⏳ بيتحمل للاستخدام offline… سيب التطبيق مفتوح لحد ما يخلص<div class="barwrap"><div class="bar" id="offbar"></div></div><div id="offtxt" style="margin-top:6px;color:var(--muted)"></div></div>';
-async function cachedCount(){
-  try{let n=0;for(const name of await caches.keys()){const c=await caches.open(name);n+=(await c.keys()).length}return n}catch(e){return 0}
+async function shellReady(){
+  try{return !!(await caches.match("index.html",{ignoreSearch:true}))&&!!(await caches.match("stories.js",{ignoreSearch:true}))}catch(e){return false}
 }
-async function updateOffline(){
+async function renderOffline(){
   const box=$("offbox");if(!box)return;
-  const count=await cachedCount();
-  const bar=$("offbar"),txt=$("offtxt");if(!bar)return;
-  const pct=Math.min(100,Math.round(count/TOTAL_FILES*100));
-  bar.style.width=pct+"%";
-  if(count>=TOTAL_FILES){box.innerHTML="✅ جاهز للاستخدام offline بالكامل، القصص والصوت كله على موبايلك"}
-  else{if(txt)txt.textContent="اتحمل "+count+" من "+TOTAL_FILES+" ملف ("+pct+"٪)";setTimeout(updateOffline,1500)}
-  refreshChecks();
+  const total=STORIES.length;
+  const pct=Math.round(downloadDone/total*100);
+  if(downloadDone>=total&&(await shellReady())){
+    box.innerHTML="✅ جاهز للاستخدام offline بالكامل، القصص والصوت كله على موبايلك";
+    return;
+  }
+  const bar=$("offbar"),txt=$("offtxt");
+  if(bar)bar.style.width=pct+"%";
+  if(txt)txt.textContent="اتحمل "+downloadDone+" من "+total+" قصة ("+pct+"٪)"+(downloadFailed?" · في "+downloadFailed+" هيتعاد تحميلها":"");
 }
 async function refreshChecks(){
   if(!("caches" in window))return;
@@ -161,6 +184,51 @@ async function refreshChecks(){
     try{const hit=await caches.match(s.audio,{ignoreSearch:true});el.classList.toggle("cached",!!hit)}catch(e){}
   }));
 }
+async function migrateOldAudio(audioCache){
+  /* copy audio already downloaded into old versioned caches (v1/v2/…)
+     into the stable audio cache, no network, then drop the old caches */
+  for(const name of await caches.keys()){
+    if(name===AUDIO_CACHE||name===SHELL_CACHE)continue;
+    try{
+      const old=await caches.open(name);
+      for(const req of await old.keys()){
+        if(!/\/audio\/story-\d+\.mp3$/.test(new URL(req.url).pathname))continue;
+        if(await audioCache.match(req,{ignoreSearch:true}))continue;
+        const res=await old.match(req);
+        if(res)await audioCache.put(req,res);
+      }
+      await caches.delete(name);
+    }catch(e){}
+  }
+}
+async function ensureDownloads(){
+  if(downloadRunning||!("caches" in window))return;
+  downloadRunning=true;
+  try{
+    const audioCache=await caches.open(AUDIO_CACHE);
+    await migrateOldAudio(audioCache);
+    downloadDone=0;downloadFailed=0;
+    for(const s of STORIES){
+      if(await audioCache.match(s.audio,{ignoreSearch:true})){
+        downloadDone++;await renderOffline();refreshChecks();continue;
+      }
+      let ok=false;
+      for(let attempt=0;attempt<3&&!ok;attempt++){
+        try{
+          const res=await fetch(s.audio);
+          if(res&&res.ok){await audioCache.put(s.audio,res.clone());ok=true}
+        }catch(e){}
+        if(!ok)await new Promise(r=>setTimeout(r,1200*(attempt+1)));
+      }
+      if(ok)downloadDone++;else downloadFailed++;
+      await renderOffline();refreshChecks();
+    }
+    await renderOffline();refreshChecks();
+    if(downloadFailed)setTimeout(()=>{downloadRunning=false;ensureDownloads()},20000);
+  }catch(e){}
+  downloadRunning=false;
+}
+function updateOffline(){renderOffline();ensureDownloads()}
 
 /* ---------- panels ---------- */
 const panels={sections:$("sectionspanel"),titles:$("titlespanel")};
@@ -233,7 +301,7 @@ function renderSection(){
   $("sectionchip").textContent="Stories";
   $("chip-stories").classList.add("on");$("chip-all").classList.remove("on");
   main.innerHTML=offlineHTML
-    +'<button class="arrowstrip" id="titlestrip" type="button" aria-label="قائمة العناوين">▾</button>'
+    +'<button class="titlesbtn" id="titlestrip" type="button"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M8 6h13M8 12h13M8 18h13"/><circle cx="3.5" cy="6" r="1.3" fill="currentColor" stroke="none"/><circle cx="3.5" cy="12" r="1.3" fill="currentColor" stroke="none"/><circle cx="3.5" cy="18" r="1.3" fill="currentColor" stroke="none"/></svg><span>قائمة القصص</span></button>'
     +STORIES.map(cardHTML).join("")
     +"<footer>© 2026 Abanoub Mousa. All rights reserved.</footer>";
   wordEls={};curWord={};
@@ -490,8 +558,10 @@ function syncControls(){
   document.querySelectorAll("[data-play]").forEach(b=>{
     b.textContent=(+b.dataset.play===activeId&&playing)?"⏸":"▶";
   });
-  $("floatbtn").textContent=playing?"⏸":"▶";
-  if(activeId)$("floatwrap").classList.add("show");
+  setPlayIcons(playing);
+  const showFloat=!!activeId&&!audio.ended;
+  $("floatbtn").classList.toggle("show",showFloat);
+  $("floatseekbar").classList.toggle("show",showFloat);
   confine(playing&&view==="section"&&!overlayKind);
   updateTimes();
 }
@@ -503,7 +573,7 @@ function updateTimes(){
     if(seek&&document.activeElement!==seek)seek.value=dur?Math.round(cur/dur*1000):0;
     if(time)time.textContent=fmt(cur)+" / "+fmt(dur);
   }
-  if(!seekDragging)$("floatseek").value=dur?Math.round(cur/dur*1000):0;
+  if(!seekDragging)setSeekUI(dur?cur/dur:0);
   $("fcur").textContent=fmt(cur);$("ftot").textContent=fmt(dur);
 }
 let rafId=null;
@@ -513,7 +583,7 @@ function tick(){
 }
 audio.addEventListener("play",()=>{syncControls();cancelAnimationFrame(rafId);tick()});
 audio.addEventListener("pause",()=>{syncControls()});
-audio.addEventListener("ended",()=>{syncControls();$("floatwrap").classList.remove("show")});
+audio.addEventListener("ended",()=>{syncControls()});
 audio.addEventListener("loadedmetadata",updateTimes);
 audio.addEventListener("timeupdate",()=>{if(activeId){highlight(activeId);updateTimes()}});
 /* leaving / backgrounding pauses immediately, position kept */
@@ -521,59 +591,92 @@ document.addEventListener("visibilitychange",()=>{if(document.hidden&&!audio.pau
 window.addEventListener("pagehide",()=>{if(!audio.paused)audio.pause()});
 window.addEventListener("blur",()=>{if(!audio.paused)audio.pause()});
 
-/* ---------- floating player: draggable, remembers position ---------- */
-const floatWrap=$("floatwrap"),floatBtn=$("floatbtn"),floatSeek=$("floatseek");
+/* ---------- floating player: small button alone + separate seek bar ---------- */
+const floatBtn=$("floatbtn"),seekBar=$("floatseekbar"),seekPlay=$("seekplay"),
+      floatTrack=$("floattrack"),floatFill=$("floatfill"),floatThumb=$("floatthumb");
 let seekDragging=false;
-function placeFloat(x,y){
-  const w=floatWrap.offsetWidth||190,h=floatWrap.offsetHeight||150;
-  x=Math.max(4,Math.min(window.innerWidth-w-4,x));
-  y=Math.max(4,Math.min(window.innerHeight-h-4,y));
-  floatWrap.style.left=x+"px";floatWrap.style.top=y+"px";
-  floatWrap.style.right="auto";floatWrap.style.bottom="auto";
+const ICON_PLAY='<svg width="16" height="16" viewBox="0 0 24 24" fill="#000"><path d="M8 5v14l11-7z"/></svg>';
+const ICON_PAUSE='<svg width="16" height="16" viewBox="0 0 24 24" fill="#000"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>';
+const ICON_PLAY_S='<svg width="14" height="14" viewBox="0 0 24 24" fill="#000"><path d="M8 5v14l11-7z"/></svg>';
+const ICON_PAUSE_S='<svg width="14" height="14" viewBox="0 0 24 24" fill="#000"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>';
+function setPlayIcons(playing){
+  floatBtn.innerHTML=playing?ICON_PAUSE:ICON_PLAY;
+  seekPlay.innerHTML=playing?ICON_PAUSE_S:ICON_PLAY_S;
+}
+setPlayIcons(false);
+function setSeekUI(ratio){
+  ratio=Math.max(0,Math.min(1,ratio||0));
+  floatFill.style.width=(ratio*100)+"%";
+  floatThumb.style.left=(ratio*100)+"%";
+}
+/* draggable button alone; old 190px-wrap position is ignored (new key) */
+function placeFloatBtn(x,y){
+  x=Math.max(4,Math.min(window.innerWidth-40,x));
+  y=Math.max(4,Math.min(window.innerHeight-40,y));
+  floatBtn.style.left=x+"px";floatBtn.style.top=y+"px";
+  floatBtn.style.right="auto";floatBtn.style.bottom="auto";
+  floatBtn.style.transform="none";
   return{x,y};
 }
 (function initFloatPos(){
   let pos=null;
-  try{pos=JSON.parse(localStorage.getItem("float-pos")||"null")}catch(e){}
-  if(pos&&isFinite(pos.x)&&isFinite(pos.y))placeFloat(pos.x,pos.y);
-  else{floatWrap.style.left="14px";floatWrap.style.bottom="calc(18px + env(safe-area-inset-bottom))"}
+  try{pos=JSON.parse(localStorage.getItem("float-btn-pos-v2")||"null")}catch(e){}
+  if(pos&&isFinite(pos.x)&&isFinite(pos.y))placeFloatBtn(pos.x,pos.y);
+  /* else: CSS default — right edge of the cards, above the seek bar */
 })();
 let drag=null;
 floatBtn.addEventListener("pointerdown",e=>{
-  drag={sx:e.clientX,sy:e.clientY,ox:floatWrap.getBoundingClientRect().left,oy:floatWrap.getBoundingClientRect().top,moved:false};
+  const r=floatBtn.getBoundingClientRect();
+  drag={sx:e.clientX,sy:e.clientY,ox:r.left,oy:r.top,moved:false};
   try{floatBtn.setPointerCapture(e.pointerId)}catch(err){}
 });
 floatBtn.addEventListener("pointermove",e=>{
   if(!drag)return;
   const dx=e.clientX-drag.sx,dy=e.clientY-drag.sy;
-  if(Math.abs(dx)+Math.abs(dy)>7)drag.moved=true;
-  if(drag.moved)placeFloat(drag.ox+dx,drag.oy+dy);
+  if(Math.hypot(dx,dy)>6)drag.moved=true;
+  if(drag.moved)placeFloatBtn(drag.ox+dx,drag.oy+dy);
 });
-floatBtn.addEventListener("pointerup",e=>{
+floatBtn.addEventListener("pointerup",()=>{
   if(!drag)return;
   const wasDrag=drag.moved;drag=null;
   if(wasDrag){
-    const r=floatWrap.getBoundingClientRect();
-    try{localStorage.setItem("float-pos",JSON.stringify({x:r.left,y:r.top}))}catch(err){}
+    const r=floatBtn.getBoundingClientRect();
+    try{localStorage.setItem("float-btn-pos-v2",JSON.stringify({x:r.left,y:r.top}))}catch(err){}
   }else if(activeId){
     toggleStory(activeId);
   }
 });
-floatSeek.addEventListener("pointerdown",()=>{seekDragging=true;$("seekpreview").style.display="block"});
-floatSeek.addEventListener("input",()=>{
+floatBtn.addEventListener("pointercancel",()=>{drag=null});
+seekPlay.addEventListener("click",()=>{if(activeId)toggleStory(activeId)});
+/* custom seek track: drag with time preview, commit on release */
+function trackRatio(e){
+  const r=floatTrack.getBoundingClientRect();
+  return Math.max(0,Math.min(1,(e.clientX-r.left)/r.width));
+}
+floatTrack.addEventListener("pointerdown",e=>{
+  seekDragging=true;
+  try{floatTrack.setPointerCapture(e.pointerId)}catch(err){}
+  const ratio=trackRatio(e);setSeekUI(ratio);
   const dur=isFinite(audio.duration)?audio.duration:0;
-  $("seekpreview").textContent=fmt(dur*floatSeek.value/1000)+" / "+fmt(dur);
+  const pv=$("seekpreview");pv.style.display="block";
+  pv.textContent=fmt(dur*ratio)+" / "+fmt(dur);
 });
-function endFloatSeek(){
+floatTrack.addEventListener("pointermove",e=>{
+  if(!seekDragging)return;
+  const ratio=trackRatio(e);setSeekUI(ratio);
+  const dur=isFinite(audio.duration)?audio.duration:0;
+  $("seekpreview").textContent=fmt(dur*ratio)+" / "+fmt(dur);
+});
+function endFloatSeek(e){
   if(!seekDragging)return;
   seekDragging=false;
   $("seekpreview").style.display="none";
   const dur=isFinite(audio.duration)?audio.duration:0;
-  if(dur)audio.currentTime=dur*floatSeek.value/1000;
+  if(dur)audio.currentTime=dur*trackRatio(e);
   updateTimes();
 }
-floatSeek.addEventListener("pointerup",endFloatSeek);
-floatSeek.addEventListener("change",endFloatSeek);
+floatTrack.addEventListener("pointerup",endFloatSeek);
+floatTrack.addEventListener("pointercancel",()=>{seekDragging=false;$("seekpreview").style.display="none";updateTimes()});
 
 /* ---------- boot ---------- */
 history.replaceState({level:"home"},"","#/");
