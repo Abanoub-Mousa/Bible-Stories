@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Bible Stories</title><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#070708">
+<link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Bible Stories">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#070708;color:#f5f5f0;font-family:Cairo,system-ui,sans-serif;font-size:15px}
+a{color:inherit;text-decoration:none}button,input{font-family:inherit}
+.wrap{max-width:680px;margin:auto;padding:14px 12px 40px}
+.top{display:flex;justify-content:space-between;align-items:center;padding:6px 2px 4px}
+.logo{font-weight:900;font-size:21px}.logo span{color:#a3e635}.logo b{color:#e11d2e}
+.pill{background:#e11d2e;border-radius:999px;padding:5px 12px;font-weight:900;font-size:12px;white-space:nowrap}
+.sub{color:#999;font-weight:800;margin:0 2px 12px;font-size:14px}
+.offline{background:#121214;border:1px solid #2a2a30;border-radius:16px;padding:12px 14px;margin:10px 0;font-weight:800;font-size:13px;color:#ccc}
+.offline .barwrap{height:9px;background:#242429;border-radius:999px;overflow:hidden;margin-top:8px}
+.offline .bar{height:100%;width:0;background:linear-gradient(90deg,#e11d2e,#facc15,#a3e635);border-radius:999px;transition:width .3s}
+.search{width:100%;background:#121214;border:1px solid #2a2a30;border-radius:16px;color:#fff;padding:13px 14px;font-size:15px;font-weight:700;outline:none;margin:4px 0 8px}
+.search:focus{border-color:#a3e635}
+.card{display:block;background:#121214;border:1px solid #2a2a30;border-radius:20px;padding:16px;position:relative;overflow:hidden;margin:10px 0}
+.card:before{content:"";position:absolute;inset:0 0 auto;height:4px;background:var(--c,#facc15)}
+.card h3{margin:2px 0 6px;font-size:17px;line-height:1.45}
+.meta{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.ref{color:#facc15;font-weight:900;font-size:13px;direction:ltr;unicode-bidi:embed}
+.date{color:#888;font-weight:800;font-size:12px}
+.num{background:#1d2a10;color:#a3e635;border-radius:999px;padding:2px 10px;font-weight:900;font-size:12px}
+.play{color:#a3e635;font-weight:900;font-size:13px}
+.back{display:inline-block;background:#1a1a1e;border:1px solid #333;border-radius:999px;padding:8px 16px;font-weight:900;margin:6px 0 4px}
+h1.title{font-size:22px;line-height:1.4;margin:10px 2px 4px;direction:ltr;text-align:left}
+audio{width:100%;margin:14px 0 4px;accent-color:#a3e635}
+.sec{margin:20px 2px 6px;font-size:16px;font-weight:900}.sec span{color:#a3e635}
+.en{direction:ltr;text-align:left;line-height:1.85;font-size:16px;color:#eee}
+.ar{line-height:2;font-size:16px;color:#eee}
+.en p,.ar p{margin:0 0 14px}
+.empty{text-align:center;color:#999;font-weight:800;padding:36px 10px}
+footer{text-align:center;color:#777;font-weight:700;font-size:12px;margin:28px 0 6px;direction:ltr}
+</style></head><body><div class="wrap" id="app"></div>
+<script src="stories.js"></script>
+<script>
+const app=document.getElementById('app');
+const COLORS=['#facc15','#e11d2e','#a3e635'];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const paras=t=>t.split(/\n\s*\n/).filter(Boolean).map(p=>'<p>'+esc(p).replace(/\n/g,'<br>')+'</p>').join('');
+let offlineHTML='<div class="offline" id="offbox">⏳ بيتحمل للاستخدام offline… سيب التطبيق مفتوح لحد ما يخلص<div class="barwrap"><div class="bar" id="offbar"></div></div><div id="offtxt" style="margin-top:6px;color:#999"></div></div>';
+function header(){return '<div class="top"><div class="logo">Bible <span>Stories</span> <b>✝</b></div><div class="pill">'+STORIES.length+' قصة</div></div><p class="sub">قصص الكتاب المقدس بالإنجليزي وتحتها المصري، ومعاها الصوت 🎧</p>'+offlineHTML}
+function list(q){
+  q=(q||'').trim().toLowerCase();
+  const items=STORIES.filter(s=>!q||s.title.toLowerCase().includes(q)||s.reference.toLowerCase().includes(q)||s.arabic.includes(q));
+  app.innerHTML=header()+'<input class="search" id="q" placeholder="🔍 دور على قصة…" value="'+esc(q)+'">'
+    +(items.length?items.map((s,i)=>'<a class="card" style="--c:'+COLORS[i%3]+'" href="#/s/'+s.id+'"><h3 dir="ltr" style="text-align:left">'+esc(s.title)+'</h3><div class="meta"><span class="num">قصة '+s.id+'</span><span class="ref">'+esc(s.reference)+'</span><span class="date">'+esc(s.date)+'</span><span class="play">▶ اسمعها</span></div></a>').join('')
+    :'<div class="empty">مفيش قصة بالاسم ده</div>')
+    +'<footer>© 2026 Abanoub Mousa. All rights reserved.</footer>';
+  const inp=document.getElementById('q');
+  inp.addEventListener('input',()=>{const v=inp.value;list(v);const n=document.getElementById('q');n.focus();n.setSelectionRange(v.length,v.length)});
+  updateOffline();
+}
+function story(id){
+  const s=STORIES.find(x=>x.id===id);
+  if(!s){location.hash='#/';return}
+  app.innerHTML='<a class="back" href="#/">→ كل القصص</a>'+offlineHTML
+    +'<h1 class="title">'+esc(s.title)+'</h1><div class="meta"><span class="num">قصة '+s.id+'</span><span class="ref">'+esc(s.reference)+'</span><span class="date">'+esc(s.date)+'</span></div>'
+    +'<audio controls preload="auto" src="'+s.audio+'"></audio>'
+    +'<div class="sec">🇬🇧 <span>English</span></div><div class="en">'+paras(s.english)+'</div>'
+    +'<div class="sec">🇪🇬 <span>بالمصري</span></div><div class="ar">'+paras(s.arabic)+'</div>'
+    +'<footer>© 2026 Abanoub Mousa. All rights reserved.</footer>';
+  window.scrollTo(0,0);updateOffline();
+}
+function route(){
+  const m=location.hash.match(/^#\/s\/(\d+)/);
+  if(m)story(+m[1]);else list('');
+}
+addEventListener('hashchange',route);route();
+const TOTAL_FILES=36;
+async function updateOffline(){
+  const box=document.getElementById('offbox');if(!box)return;
+  try{
+    const names=await caches.keys();
+    let count=0;
+    for(const n of names){const c=await caches.open(n);count+=(await c.keys()).length}
+    const bar=document.getElementById('offbar'),txt=document.getElementById('offtxt');
+    if(!bar)return;
+    const pct=Math.min(100,Math.round(count/TOTAL_FILES*100));
+    bar.style.width=pct+'%';
+    if(count>=TOTAL_FILES){box.innerHTML='✅ جاهز للاستخدام offline بالكامل، القصص والصوت كله على موبايلك'}
+    else{txt.textContent='اتحمل '+count+' من '+TOTAL_FILES+' ملف ('+pct+'٪)';setTimeout(updateOffline,1500)}
+  }catch(e){}
+}
+if('serviceWorker' in navigator){
+  navigator.serviceWorker.register('sw.js').then(()=>updateOffline()).catch(()=>{});
+  navigator.serviceWorker.addEventListener('controllerchange',updateOffline);
+}
+</script></body></html>
